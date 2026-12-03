@@ -1,12 +1,11 @@
 # Create a shared directory
 ```bash
 mkdir shared_dir_name
-chgrp def-mouellet shared_dir_name # def-professor
+chgrp def-professor shared_dir_name # group account
 chmod -R 2775 shared_dir_name # owner = rwx, group = rwx, others = r-x
 setfacl -R -m g::rwx shared_dir_name
 setfacl -d -m g::rwx shared_dir_name
 setfacl -d -m o::r-x shared_dir_name
-```
 
 # Bash script: disable block
 ```bash
@@ -45,6 +44,11 @@ E.g.
 ```bash
 # ⚠ in yellow
 echo -e "\e[33m\u26A0" 
+```
+
+# Interactive job
+```bash
+salloc --time=3:0:0 --ntasks=1 --cpus-per-task=3 --mem-per-cpu=4Gb --account=def-professor
 ```
 
 # Find files not belonging to specific users
@@ -151,6 +155,22 @@ seqkit seq -m 500 input.fasta > output.fasta
 ```bash
 # Get summary statistics
 seqkit stats input.fasta
+```
+
+# Get the total bases covered by BED file
+```bash
+# Merge overlapping intervals
+bedtools sort -i regions.bed | bedtools merge -i - > regions_merged.bed
+# Calculate the total number of bases
+awk '{sum += $3-$2} END {print sum}' rgions_merged.bed
+```
+
+# Get the total bases from fasta file
+```bash
+# Index fasta file
+samtools faidx file.fasta # output file.fasta.fai
+# Calculate the total number of bases
+awk '{sum += $2} END {print sum}' file.fasta.fai
 ```
 
 # Jupyter notebook
