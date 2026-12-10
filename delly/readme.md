@@ -122,12 +122,12 @@ bcftools merge \
 bcftools view cnv_merged.bcf > cnv_merged.vcf
 ```
 
-- Generate genotype (GT) matrix 
+- Generate copy number (CN) matrix 
 ```bash
 {
-    printf "CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO"
+    printf "CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tEND"
     bcftools query -l cnv_merged.vcf | awk '{printf "\t%s", $0}'
     printf "\n"
-    bcftools query -f '%CHROM\t%POS\t%ID\t%REF\t%ALT\t%QUAL\t%FILTER\t%INFO[\t%GT]\n' cnv_merged.vcf
-} > cnv_GT_matrix.tsv
+    bcftools query -f '%CHROM\t%POS\t%ID\t%REF\t%ALT\t%QUAL\t%FILTER\t%INFO\t%INFO/END[\t%CN]\n' cnv_merged.vcf
+} > cnv_CN_matrix.tsv
 ```
