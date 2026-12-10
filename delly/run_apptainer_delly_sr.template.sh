@@ -1,7 +1,7 @@
 #!/bin/bash
 # P=NP
 #SBATCH --account=def-mouellet
-#SBATCH --time=01:00:00
+#SBATCH --time=00:30:00
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem-per-cpu=4G
@@ -18,7 +18,8 @@ fi
 
 # Load modules
 module purge
-module load StdEnv/2023 apptainer/1.3.5 gcc/12.3 bcftools/1.22
+module load StdEnv/2023 apptainer/1.3.5 
+# module load StdEnv/2023 gcc/12.3 bcftools/1.22
 
 # Export variables
 export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-4}
@@ -50,7 +51,7 @@ $container delly sr \
 --threads $OMP_NUM_THREADS \
 $bam_path 
 
-bcftools view ${sample_id}.delly.sv.bcf > ${sample_id}.delly.sv.vcf
+# bcftools view ${sample_id}.delly.sv.bcf > ${sample_id}.delly.sv.vcf
 
 
 
