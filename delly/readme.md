@@ -20,6 +20,7 @@ bash run_apptainer_delly_sr.template.sh-Launch.sh
 ```
 
 2. Merge SV sites into a SV site list
+
 E.g.
 ```bash
 apptainer run delly_v2.8.2.sif \
@@ -82,6 +83,7 @@ bash run_apptainer_delly_cnv.template.sh-Launch.sh
 ```
 
 2. Merge CNV sites into a CNV site list
+
 E.g.
 ```bash
 apptainer run delly_v2.8.2.sif \
