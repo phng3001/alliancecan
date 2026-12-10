@@ -5,7 +5,7 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem-per-cpu=4G
-#SBATCH --job-name=__SAMPLE___delly_sr
+#SBATCH --job-name=__SAMPLE___delly_sv
 
 ######### Preprocessing #########
 
@@ -60,6 +60,6 @@ if [[ -n "$SLURM_JOB_ID" && "$SLURM_JOB_ID" -ne 0 ]]; then
     sacct -j $SLURM_JOB_ID --format=JobID%16,Submit,Start,Elapsed,NCPUS,ExitCode,NodeList%8
     #sacct -j $SLURM_JOB_ID --format=JobID%16,Submit,Start,Elapsed,NCPUS,ExitCode,NodeList%8,MaxRSS    
     if [[ -f "slurm-${SLURM_JOB_ID}.out" ]]; then
-        mv slurm-${SLURM_JOB_ID}.out __SAMPLE___delly_sr-${SLURM_JOB_ID}.out
+        mv slurm-${SLURM_JOB_ID}.out __SAMPLE___delly_sv-${SLURM_JOB_ID}.out
     fi
 fi

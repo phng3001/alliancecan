@@ -41,7 +41,7 @@ bam_path=$(realpath $mapping_dir_path/__SAMPLE__/__SAMPLE___sorted_dedup_reads.b
 
 
 
-######### CNV calling #########
+######### CNV genotyping #########
 
 apptainer run \
 -W $TMPDIR \
