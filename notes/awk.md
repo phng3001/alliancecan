@@ -147,6 +147,21 @@ tac file.txt | awk '!arr[$2]++' | tac
 awk '!seen[$1 FS $2]++' file.txt
 ```
 
+## Remove lines where all values from column n onward are identical
+```bash
+# Column 9 in this example
+awk -F'\t' '{
+    same=1
+    for (i=10; i<=NF; i++) {
+        if ($i != $9) {
+            same=0
+            break
+        }
+    }
+    if (!same) print
+}' input.tsv > output.tsv
+```
+
 ## Compute sum & mean
 * By default `awk` converts non-numeric strings to 0
 ```bash
