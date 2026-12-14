@@ -146,6 +146,21 @@ awk 'NR>N' file.txt
 awk 'FNR==1{if(!hdr){hdr=$0; print; next} if($0!=hdr){print "Headers differ!" > "/dev/stderr"; exit}} FNR>1' *.tsv > merged.tsv
 ```
 
+# Remove lines where all values from column n onward are identical
+```bash
+# Column 9 in this example
+awk -F'\t' '{
+    same=1
+    for (i=10; i<=NF; i++) {
+        if ($i != $9) {
+            same=0
+            break
+        }
+    }
+    if (!same) print
+}' input.tsv > output.tsv
+```
+
 # SeqKit
 ```bash
 # Filter out contigs < 500bp
