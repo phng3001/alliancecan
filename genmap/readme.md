@@ -40,7 +40,7 @@ awk 'BEGIN {OFS="\t"}
     }' reference_mappability_K150_E2.bedgraph \
     | bedtools sort -i - \
     | bedtools merge -i - \
-    > reference_exclusion_150bp_E2.bed
+    > reference_exclusion_K150_E2.bed
 ```
 
 ## Combine with other exclusion BED files (optional)
