@@ -12,20 +12,26 @@ genmap_v1.3.0.sif
 ```bash
 apptainer run genmap_v1.3.0.sif \
 genmap index \
--F reference.fasta \ # input reference genome fasta file
--I reference_index   # output directory to store the index
+-F reference.fasta \
+-I reference_index
 ```
+* `-F`: input reference genome fasta file
+* `-I`: output directory to store the index
 
 ## Compute the mappability
 ```bash
 apptainer run genmap_v1.3.0.sif \
 genmap map \
--K 150 \                           # k-mer size
--E 2 \                             # mismatches allowed
--I reference_index \               # input reference genome index directory 
--O reference_mappability_K150_E2 \ # output prefix
+-K 150 \
+-E 2 \
+-I reference_index \ 
+-O reference_mappability_K150_E2 \
 -t -w -bg
 ```
+* `-K`: k-mer size
+* `-E`: mismatches allowed
+* `-I`: input reference genome index directory
+* `-O`: output prefix
 
 ## Build exclusion BED file
 - Load bedtools
