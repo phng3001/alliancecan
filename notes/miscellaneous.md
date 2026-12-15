@@ -188,6 +188,24 @@ samtools faidx file.fasta # output file.fasta.fai
 awk '{sum += $2} END {print sum}' file.fasta.fai
 ```
 
+# Get the percentage of the genome covered by BED intervals
+```bash
+BED=regions.bed
+GENOME=genome.fasta.fai
+
+COVERED=$(bedtools sort -i "$BED" | bedtools merge -i - |
+awk '{sum += $3-$2} END {print sum}')
+
+TOTAL=$(awk '{sum += $2} END {print sum}' "$GENOME")
+
+awk -v c="$COVERED" -v t="$TOTAL" \
+'BEGIN {
+    printf "Covered bases: %d\n", c
+    printf "Total genome size: %d\n", t
+    printf "Genome coverage: %.4f%%\n", (c/t)*100
+}'
+```
+
 # Jupyter notebook
 ## Convert notebook to python script
 ```bash
