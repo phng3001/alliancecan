@@ -171,6 +171,12 @@ awk -F'\t' -v n=9 '{
 # Check positions in gff file
 ## A specific position
 ```bash
+# One-line version
+awk -F'\t' -v chr="chr1" -v pos=1234567 '$3=="gene" && $1==chr {if($4<=pos && $5>=pos){print "WITHIN GENE:",$9; print "Gene start:",$4; print "Gene end:",$5; print "Strand:",$7; overlap=1} if(pos<$4) dist=$4-pos; else if(pos>$5) dist=pos-$5; else dist=0; if(!found || dist<min_dist){min_dist=dist; closest=$9; start=$4; end=$5; strand=$7; found=1}} END {if(!overlap && found){print "NOT WITHIN A GENE"; print "Closest gene:",closest; print "Gene start:",start; print "Gene end:",end; print "Strand:",strand; print "Distance:",min_dist,"bp"}}' annotation.gff3
+```
+
+```bash
+# Equivalent
 awk -F'\t' -v chr="chr1" -v pos=1234567 '
 
 $3 == "gene" && $1 == chr {
@@ -208,11 +214,19 @@ END {
         print "Strand:", strand
         print "Distance:", min_dist, "bp"
     }
-}' annotation.gff3
+}
+
+' annotation.gff3
 ```
 
 ## A genomic interval
 ```bash
+# One-line version
+awk -F'\t' -v chr="chr1" -v start_pos=1230000 -v end_pos=1240000 '$3=="gene" && $1==chr {if(start_pos<=$5 && end_pos>=$4){print "OVERLAPPING GENE:",$9,"Start:",$4,"End:",$5,"Strand:",$7; overlap=1} if(end_pos<$4) dist=$4-end_pos; else if(start_pos>$5) dist=start_pos-$5; else dist=0; if(!found || dist<min_dist){min_dist=dist; closest=$9; gene_start=$4; gene_end=$5; strand=$7; found=1}} END {if(overlap) print "INTERVAL OVERLAPS ONE OR MORE GENES"; else if(found){print "NO GENE OVERLAP"; print "CLOSEST GENE:",closest; print "Start:",gene_start; print "End:",gene_end; print "Strand:",strand; print "Distance:",min_dist,"bp"} else print "No genes found on",chr}' annotation.gff3
+```
+
+```bash
+# Equivalent, but maybe too long to directly paste on shell
 awk -F'\t' -v chr="chr1" -v start_pos=1230000 -v end_pos=1240000 '
 
 $3 == "gene" && $1 == chr {
