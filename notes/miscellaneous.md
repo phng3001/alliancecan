@@ -178,9 +178,7 @@ awk -F'\t' -v chr="chr1" -v pos=1234567 '$3=="gene" && $1==chr {if($4<=pos && $5
 ```bash
 # Equivalent
 awk -F'\t' -v chr="chr1" -v pos=1234567 '
-
 $3 == "gene" && $1 == chr {
-
     if ($4 <= pos && $5 >= pos) {
         print "WITHIN GENE:", $9
         print "Gene start:", $4
@@ -188,14 +186,12 @@ $3 == "gene" && $1 == chr {
         print "Strand:", $7
         overlap=1
     }
-
     if (pos < $4)
         dist = $4 - pos
     else if (pos > $5)
         dist = pos - $5
     else
         dist = 0
-
     if (!found || dist < min_dist) {
         min_dist = dist
         closest = $9
@@ -205,9 +201,7 @@ $3 == "gene" && $1 == chr {
         found = 1
     }
 }
-
 END {
-
     if (!overlap && found) {
         print "NOT WITHIN A GENE"
         print "Closest gene:", closest
@@ -217,7 +211,6 @@ END {
         print "Distance:", min_dist, "bp"
     }
 }
-
 ' annotation.gff3
 ```
 
