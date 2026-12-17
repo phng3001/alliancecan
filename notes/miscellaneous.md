@@ -205,7 +205,9 @@ $3 == "gene" && $1 == chr {
         found = 1
     }
 }
+
 END {
+
     if (!overlap && found) {
         print "NOT WITHIN A GENE"
         print "Closest gene:", closest
